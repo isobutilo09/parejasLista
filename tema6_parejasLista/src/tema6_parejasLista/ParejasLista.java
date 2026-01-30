@@ -99,12 +99,7 @@ public class ParejasLista {
 				
 				break;
 			}
-			
-			
 		}while(op!=0);
-		
-		
-
 	}
 
 }
