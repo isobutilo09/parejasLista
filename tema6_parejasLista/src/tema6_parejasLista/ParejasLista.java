@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Scanner;
 
 class Palabra {
+	static int cont=0;
+	int id;
 	String termino;
 	String definicion;
 	
@@ -12,6 +14,8 @@ class Palabra {
 		super();
 		this.termino = termino;
 		this.definicion = definicion;
+		this.id=cont;
+		cont++;
 	}
 
 	String getTermino() {
@@ -29,6 +33,15 @@ class Palabra {
 	void setDefinicion(String definicion) {
 		this.definicion = definicion;
 	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
 	
 	
 }
@@ -52,6 +65,7 @@ public class ParejasLista {
 		do {
 			imprimirMenu();
 			op = sc.nextInt();
+			sc.nextLine();
 			switch(op) {
 			case 1:
 				System.out.println("Dime un termino: ");
@@ -64,6 +78,25 @@ public class ParejasLista {
 				for(Palabra p: diccionario) {
 					System.out.println(p.getTermino());
 				}
+				break;
+			case 3:
+				System.out.println("Dime un termino: ");
+				termino=sc.nextLine();
+				for(Palabra pal: diccionario) {
+					if(pal.getTermino().equals(termino)) {
+						System.out.println("La definicion es: "+pal.getDefinicion());
+					}
+				}
+				break;
+			case 4:
+				System.out.println("Dime un termino: ");
+				termino=sc.nextLine();
+				for(int i=0;i<diccionario.size();i++) {
+					if(diccionario.get(i).getTermino().equals(termino)) {
+						diccionario.remove(i);
+					}
+				}
+				
 				break;
 			}
 			
