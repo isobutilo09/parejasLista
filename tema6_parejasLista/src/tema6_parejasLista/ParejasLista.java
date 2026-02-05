@@ -1,5 +1,5 @@
 package tema6_parejasLista;
-
+//tonto
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
